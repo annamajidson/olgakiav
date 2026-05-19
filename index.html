@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Olga Kiav — Musicienne, auteure, interprète. EP Alter Ægo.">
+  <title>Olga Kiav</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sidebar-w: 210px;
+      --ink: #111;
+      --muted: #999;
+      --border: #e8e8e8;
+      --bg: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    /* ─── SIDEBAR ─── */
+    #sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      margin-bottom: 3rem;
+      color: var(--ink);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      flex: 1;
+    }
+
+    .sidebar-nav li { margin-bottom: 0.1rem; }
+
+    .sidebar-nav a {
+      display: block;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      padding: 0.3rem 0;
+      transition: color 0.15s;
+    }
+    .sidebar-nav a:hover { color: var(--muted); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 2rem;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      padding: 0;
+    }
+    .lang-btn .on  { font-weight: 500; }
+    .lang-btn .off { color: #ccc; }
+    .lang-btn .sep { color: #ddd; }
+
+    /* ─── MAIN ─── */
+    main { margin-left: var(--sidebar-w); }
+
+    /* ─── HERO ─── */
+    #hero { height: 100svh; overflow: hidden; }
+    #hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* ─── SHARED SECTION ─── */
+    .section {
+      padding: 5rem 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── MUSIC ─── */
+    .music-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 4rem;
+      align-items: start;
+      max-width: 860px;
+    }
+
+    .ep-cover {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .ep-title {
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .ep-year {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .ep-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #444;
+      max-width: 44ch;
+      margin-bottom: 2rem;
+    }
+
+    .stream-links { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .stream-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      width: fit-content;
+      transition: border-color 0.2s;
+    }
+    .stream-btn:hover { border-color: #999; }
+    .stream-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+
+    /* ─── BIO ─── */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 5rem;
+      align-items: start;
+      max-width: 920px;
+    }
+
+    .bio-quote {
+      font-size: 18px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      color: var(--ink);
+    }
+
+    .bio-text {
+      font-size: 13px;
+      line-height: 1.85;
+      color: #333;
+    }
+    .bio-text p + p { margin-top: 1.1rem; }
+
+    .bio-img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ─── PRESS ─── */
+    .press-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 1100px;
+    }
+
+    .press-item {
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .press-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      transition: opacity 0.2s;
+      display: block;
+    }
+    .press-item:hover img { opacity: 0.82; }
+
+    .press-credit {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: #bbb;
+      margin-top: 5px;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-inner { max-width: 420px; }
+
+    .contact-heading {
+      font-size: 20px;
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-email {
+      font-size: 13px;
+      display: inline-block;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-bottom: 2.5rem;
+      transition: border-color 0.2s;
+    }
+    .contact-email:hover { border-color: #999; }
+
+    .socials { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #777;
+      transition: color 0.15s;
+    }
+    .social-link:hover { color: var(--ink); }
+    .social-link svg { width: 11px; height: 11px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ccc;
+    }
+
+    /* ─── LIGHTBOX ─── */
+    .lb {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,0.94);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .lb.open { opacity: 1; pointer-events: all; }
+    .lb-img { max-width: 86vw; max-height: 88vh; object-fit: contain; display: block; }
+    .lb-close {
+      position: absolute;
+      top: 1.5rem; right: 1.75rem;
+      background: none; border: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.4rem;
+      transition: color 0.15s;
+    }
+    .lb-close:hover { color: #fff; }
+    .lb-nav {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      background: none; border: none;
+      color: rgba(255,255,255,0.4);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 1rem;
+      transition: color 0.15s;
+      line-height: 1;
+    }
+    .lb-nav:hover { color: #fff; }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+    .lb-count {
+      position: absolute;
+      bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 800px) {
+      #sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .site-title { margin-bottom: 0; }
+      .sidebar-nav { display: flex; flex: 0; gap: 1.25rem; }
+      .sidebar-nav li { margin: 0; }
+      .sidebar-footer { margin: 0; padding: 0; }
+      main { margin-left: 0; }
+      .section { padding: 3rem 1.5rem; }
+      .music-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .music-grid .ep-cover { max-width: 280px; }
+      .bio-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .press-grid { grid-template-columns: 1fr 1fr; gap: 3px; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.3rem; }
+      .lb-prev { left: 0.5rem; }
+      .lb-next { right: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside id="sidebar">
+  <a href="#hero" class="site-title">Olga<br>Kiav</a>
+
+  <ul class="sidebar-nav">
+    <li><a href="#music"   data-fr="Musique"           data-en="Music">Musique</a></li>
+    <li><a href="#bio"     data-fr="Biographie"         data-en="Biography">Biographie</a></li>
+    <li><a href="#press"   data-fr="Photos de presse"   data-en="Press Photos">Photos de presse</a></li>
+    <li><a href="#contact" data-fr="Contact"            data-en="Contact">Contact</a></li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <button class="lang-btn" id="langBtn" aria-label="Changer de langue">
+      <span id="frLabel" class="on">FR</span>
+      <span class="sep">/</span>
+      <span id="enLabel" class="off">EN</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <img
+      src="Photos%20de%20presse/Ga%C3%ABtan%20Delalande%20.JPG"
+      alt="Olga Kiav — © Gaëtan Delalande"
+    >
+  </section>
+
+  <!-- MUSIC -->
+  <section id="music" class="section">
+    <p class="section-label" data-fr="Musique" data-en="Music">Musique</p>
+    <div class="music-grid">
+      <img
+        class="ep-cover"
+        src="Photos%20de%20presse/Cover%20EP-3000x3000.jpg"
+        alt="Alter Ægo — Olga Kiav"
+      >
+      <div>
+        <h2 class="ep-title">Alter&nbsp;Ægo</h2>
+        <p class="ep-year" data-fr="EP · 2025" data-en="EP · 2025">EP · 2025</p>
+        <p class="ep-desc"
+           data-fr="Une musique pop nourrie d'influences lyriques, hip hop et électro. L'aboutissement d'une longue quête intérieure."
+           data-en="Pop music nourished by lyrical, hip-hop and electro influences — the culmination of a long inner search.">
+          Une musique pop nourrie d'influences lyriques, hip hop et électro. L'aboutissement d'une longue quête intérieure.
+        </p>
+        <div class="stream-links">
+          <a href="https://baco.lnk.to/AlterAego" target="_blank" rel="noopener" class="stream-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
+            <span data-fr="Écouter" data-en="Listen">Écouter</span>
+          </a>
+          <a href="https://www.youtube.com/channel/UCu0H-F7jIXfOUzdiwzZFvsQ" target="_blank" rel="noopener" class="stream-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5V8.5L15.5 12l-5.75 3.5z"/></svg>
+            YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section id="bio" class="section">
+    <p class="section-label" data-fr="Biographie" data-en="Biography">Biographie</p>
+    <div class="bio-grid">
+      <div>
+        <p class="bio-quote"
+           data-fr="Fragile et puissante. Solaire et ténébreuse."
+           data-en="Fragile and powerful. Radiant and shadowy.">
+          Fragile et puissante. Solaire et ténébreuse.
+        </p>
+        <div class="bio-text">
+          <p data-fr="Durant des années, Olga a cherché. Elle a cherché en elle-même et dans la musique. Depuis son enfance parisienne, dans une famille de musiciens, où elle débuta le violoncelle à 4 ans."
+             data-en="For years, Olga searched. She searched within herself and in music. From her Parisian childhood, in a family of musicians, where she began playing cello at age four.">
+            Durant des années, Olga a cherché. Elle a cherché en elle-même et dans la musique. Depuis son enfance parisienne, dans une famille de musiciens, où elle débuta le violoncelle à 4 ans.
+          </p>
+          <p data-fr="Elle a continué à chercher lorsqu'à 18 ans, elle est revenue vivre à Paris après une adolescence guadeloupéenne. Elle a rappé, elle a chanté, sur scène et en studio. Patiemment elle a construit son univers musical, parfois seule, parfois nourrie par les rencontres."
+             data-en="She continued searching when, at 18, she returned to Paris after an adolescence spent in Guadeloupe. She rapped, she sang — on stage and in the studio. Patiently she built her musical universe, sometimes alone, sometimes nourished by encounters.">
+            Elle a continué à chercher lorsqu'à 18 ans, elle est revenue vivre à Paris après une adolescence guadeloupéenne. Elle a rappé, elle a chanté, sur scène et en studio. Patiemment elle a construit son univers musical, parfois seule, parfois nourrie par les rencontres.
+          </p>
+          <p data-fr="Trop sensible pour vivre sereinement son époque troublée. Trop sensible pour ne pas partager ce qu'elle ressent à travers une musique pop nourrie de ses influences lyriques, hip hop et électro."
+             data-en="Too sensitive to live peacefully in her troubled times. Too sensitive not to share what she feels through a pop music nourished by her lyrical, hip-hop and electro influences.">
+            Trop sensible pour vivre sereinement son époque troublée. Trop sensible pour ne pas partager ce qu'elle ressent à travers une musique pop nourrie de ses influences lyriques, hip hop et électro.
+          </p>
+          <p data-fr="Aujourd'hui, Olga a trouvé. Alter&nbsp;Ægo."
+             data-en="Today, Olga has found. Alter&nbsp;Ægo.">
+            Aujourd'hui, Olga a trouvé. Alter&nbsp;Ægo.
+          </p>
+        </div>
+      </div>
+      <img
+        class="bio-img"
+        src="Photos%20de%20presse/Ksenia%20Timoine.jpg"
+        alt="Olga Kiav — © Ksenia Timoine"
+      >
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section id="press" class="section">
+    <p class="section-label" data-fr="Photos de presse" data-en="Press Photos">Photos de presse</p>
+    <div class="press-grid">
+
+      <div class="press-item" data-index="0">
+        <img src="Photos%20de%20presse/Ga%C3%ABtan%20Delalande%20.JPG"
+             alt="Olga Kiav">
+        <p class="press-credit">© Gaëtan Delalande</p>
+      </div>
+
+      <div class="press-item" data-index="1">
+        <img src="Photos%20de%20presse/Ilan%20Brakha(1).jpg"
+             alt="Olga Kiav">
+        <p class="press-credit">© Ilan Brakha</p>
+      </div>
+
+      <div class="press-item" data-index="2">
+        <img src="Photos%20de%20presse/Ksenia%20Timoine.jpg"
+             alt="Olga Kiav">
+        <p class="press-credit">© Ksenia Timoine</p>
+      </div>
+
+      <div class="press-item" data-index="3">
+        <img src="Photos%20de%20presse/4DFD45F3-DCC2-4CB5-A869-203A95E13039.JPG"
+             alt="Olga Kiav">
+      </div>
+
+      <div class="press-item" data-index="4">
+        <img src="Photos%20de%20presse/Ilan%20Brakha.jpg"
+             alt="Olga Kiav" style="object-position: center 20%;">
+        <p class="press-credit">© Ilan Brakha</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <p class="section-label" data-fr="Contact" data-en="Contact">Contact</p>
+    <div class="contact-inner">
+      <h2 class="contact-heading"
+          data-fr="Bookings &amp; Presse"
+          data-en="Bookings &amp; Press">
+        Bookings &amp; Presse
+      </h2>
+      <a href="mailto:olgakiavue@icloud.com" class="contact-email">olgakiavue@icloud.com</a>
+      <div class="socials">
+        <a href="https://www.instagram.com/olgakiav/" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="https://www.youtube.com/channel/UCu0H-F7jIXfOUzdiwzZFvsQ" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5V8.5L15.5 12l-5.75 3.5z"/></svg>
+          YouTube
+        </a>
+        <a href="https://baco.lnk.to/AlterAego" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
+          <span data-fr="Écouter" data-en="Listen">Écouter</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Olga Kiav</span>
+    <span data-fr="Tous droits réservés" data-en="All rights reserved">Tous droits réservés</span>
+  </footer>
+
+</main>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Précédent">&#8592;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Suivant">&#8594;</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<script>
+  // ── Language ──
+  let lang = 'fr';
+  const frLabel = document.getElementById('frLabel');
+  const enLabel = document.getElementById('enLabel');
+
+  function setLang(l) {
+    lang = l;
+    frLabel.className = l === 'fr' ? 'on' : 'off';
+    enLabel.className = l === 'en' ? 'on' : 'off';
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + l) || el.innerHTML;
+    });
+    document.documentElement.lang = l;
+  }
+
+  document.getElementById('langBtn').addEventListener('click', () => setLang(lang === 'fr' ? 'en' : 'fr'));
+
+  // ── Lightbox ──
+  const photos = [
+    { src: 'Photos%20de%20presse/Ga%C3%ABtan%20Delalande%20.JPG', alt: '© Gaëtan Delalande' },
+    { src: 'Photos%20de%20presse/Ilan%20Brakha(1).jpg',            alt: '© Ilan Brakha' },
+    { src: 'Photos%20de%20presse/Ksenia%20Timoine.jpg',            alt: '© Ksenia Timoine' },
+    { src: 'Photos%20de%20presse/4DFD45F3-DCC2-4CB5-A869-203A95E13039.JPG', alt: 'Olga Kiav' },
+    { src: 'Photos%20de%20presse/Ilan%20Brakha.jpg',               alt: '© Ilan Brakha' },
+  ];
+
+  let cur = 0;
+  const lb     = document.getElementById('lb');
+  const lbImg  = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+
+  function show(i) {
+    cur = (i + photos.length) % photos.length;
+    lbImg.src = photos[cur].src;
+    lbImg.alt = photos[cur].alt;
+    lbCount.textContent = (cur + 1) + ' / ' + photos.length;
+  }
+
+  function open(i) {
+    show(i);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.press-item').forEach(el =>
+    el.addEventListener('click', () => open(+el.dataset.index))
+  );
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape')     close();
+    if (e.key === 'ArrowLeft')  show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+</script>
+
+</body>
+</html>
